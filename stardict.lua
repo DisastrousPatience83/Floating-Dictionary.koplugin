@@ -9,7 +9,7 @@ Pure LuaJIT + FFI; no unconditional KOReader dependencies.
 ]]
 
 local ffi = require("ffi")
-local dictzip = require("dictzip")
+local dictzip = package.loaded["floatingdictionary.dictzip"] or require("dictzip")
 
 local ok_lfs, lfs = pcall(require, "libs/libkoreader-lfs")
 if not ok_lfs then

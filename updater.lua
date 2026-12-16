@@ -5,7 +5,7 @@
 local UIManager   = require("ui/uimanager")
 local InfoMessage = require("ui/widget/infomessage")
 local logger      = require("logger")
-local L10n        = require("l10n")
+local L10n        = package.loaded["floatingdictionary.l10n"] or require("l10n")
 local _           = L10n.gettext
 local T           = require("ffi/util").template
 
