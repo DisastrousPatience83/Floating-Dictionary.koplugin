@@ -48,7 +48,7 @@ local util = require("util")
 local VerticalGroup = require("ui/widget/verticalgroup")
 local VerticalSpan = require("ui/widget/verticalspan")
 local T = require("ffi/util").template
-local _ = require("l10n").gettext
+local _ = (package.loaded["floatingdictionary.l10n"] or require("l10n")).gettext
 
 local Screen = Device.screen
 

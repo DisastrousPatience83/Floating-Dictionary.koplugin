@@ -28,11 +28,23 @@ local WidgetContainer = require("ui/widget/container/widgetcontainer")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local Notification = require("ui/widget/notification")
-local L10n = require("l10n")
+-- Load plugin-local modules directly from this plugin's directory and cache
+-- them under a plugin-scoped package.loaded key so generic filenames like
+-- "updater", "l10n", or "engine" cannot collide with other installed plugins
+-- (e.g. AI_Dictionary.koplugin also ships an updater.lua).
+local function requireLocal(name)
+	local key = "floatingdictionary." .. name
+	if package.loaded[key] == nil then
+		local dir = (debug.getinfo(1, "S").source or ""):match("^@(.*/)") or ""
+		package.loaded[key] = assert(dofile(dir .. name .. ".lua"))
+	end
+	return package.loaded[key]
+end
+local L10n = requireLocal("l10n")
 local _ = L10n.gettext
 -- OTA updater: checks GitHub Releases for a newer version and installs it.
 -- See addToMainMenu below ("Check for updates").
-local Updater = require("updater")
+local Updater = requireLocal("updater")
 -- Note: NetworkMgr (used to gate Wikipedia/Translate behind a working
 -- connection -- see runAction/runSmallMenuAction/onActionButton below) is
 -- deliberately required locally inside each of those functions instead of
@@ -45,13 +57,15 @@ local Updater = require("updater")
 -- FastDict: in-process StarDict engine used to answer instant dictionary
 -- lookups (see the "FastDict" section near the end of this file). Pure
 -- LuaJIT module, no unconditional KOReader dependency of its own.
-local engine_mod = require("engine")
+requireLocal("dictzip")
+requireLocal("stardict")
+local engine_mod = requireLocal("engine")
 
 -- WordReview: "Palabra recordada" -- per-book spaced-repetition-style word
 -- review shown automatically when a book is opened (see the "Word review"
 -- section near the end of this file). Self-contained module so it can be
 -- extended independently of the popup/cascade code above.
-local WordReview = require("wordreview")
+local WordReview = requireLocal("wordreview")
 
 local Screen = Device.screen
 

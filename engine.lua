@@ -8,7 +8,7 @@ ordering semantics as KOReader's sdcv invocation (-u bookname options).
 Pure LuaJIT; no unconditional KOReader dependencies.
 ]]
 
-local stardict = require("stardict")
+local stardict = package.loaded["floatingdictionary.stardict"] or require("stardict")
 
 local ok_lfs, lfs = pcall(require, "libs/libkoreader-lfs")
 if not ok_lfs then
